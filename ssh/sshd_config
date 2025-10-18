@@ -1,0 +1,13 @@
+Port 2222
+PermitRootLogin no
+PasswordAuthentication yes
+PubkeyAuthentication yes
+AuthorizedKeysFile /data/homes/%u/.ssh/authorized_keys
+UsePAM yes
+ChallengeResponseAuthentication yes
+UseDNS no
+X11Forwarding no
+PrintMotd no
+AcceptEnv LANG LC_*
+Subsystem sftp internal-sftp
+StrictModes no

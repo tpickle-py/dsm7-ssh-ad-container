@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  ssh-pam-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.pam
+    image: ssh-pam-server:latest
+    container_name: ssh-pam-server
+    hostname: ssh-server
+    
+    network_mode: host
+    
+    environment:
+      - TZ=America/New_York
+      - AD_DOMAIN=LAB
+      - AD_DOMAIN_FQDN=lab.local
+      - AD_TEST_USER=synology
+    
+    volumes:
+      # === DSM System Components ===
+      - /etc/pam.d:/etc/pam.d-host:ro
+      - /etc/nsswitch.conf:/etc/nsswitch-host.conf:ro
+      
+      # Mount DSM's binaries
+      - /bin:/opt/dsm-bin:ro
+      - /usr:/opt/dsm-usr:ro
+      - /lib:/opt/dsm-lib:ro
+      
+      # Mount DSM's Samba
+      - /usr/local/packages/@appstore/SMBService/usr:/opt/dsm-samba:ro
+      
+      - /etc/samba:/etc/samba:ro
+      - /var/lib/samba:/var/lib/samba:ro
+      - /var/run/samba:/var/run/samba:ro
+      - /etc/krb5.conf:/etc/krb5.conf:ro
+      
+      # === SSH Configuration ===
+      - /volume1/docker/ssh-pam-server/ssh:/etc/ssh:rw
+      - /volume1/docker/ssh-pam-server/logs:/var/log:rw
+      
+      # === Data Volumes ===
+      - /volume1/homes:/data/homes:rw
+    
+    restart: unless-stopped
+    
+    security_opt:
+      - no-new-privileges:true

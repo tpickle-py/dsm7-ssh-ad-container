@@ -1,0 +1,22 @@
+FROM debian:bookworm-slim
+
+# Install OpenSSH server
+RUN apt-get update && apt-get install -y \
+    openssh-server \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create sshd privilege separation directory
+RUN mkdir -p /run/sshd && chmod 755 /run/sshd
+
+# Create PAM directory
+RUN mkdir -p /etc/pam.d
+
+# Copy entrypoint script
+COPY docker-entrypoint-pam.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+EXPOSE 2222
+
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
+CMD ["/usr/sbin/sshd", "-D", "-e"]

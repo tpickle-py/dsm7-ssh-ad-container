@@ -1,0 +1,4 @@
+logs/
+ssh/ssh_host_*_key
+ssh/ssh_host_*_key.pub
+*.log
