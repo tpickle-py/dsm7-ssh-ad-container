@@ -114,8 +114,6 @@ MIT License - feel free to use and modify
 ## Credits
 
 Created to solve the issue of DSM7's limited SSH port customization while maintaining AD authentication.
-```
-
 
 ## Adding Additional Mounts
 
@@ -166,3 +164,4 @@ ls -la
 - Consider file permissions - users need appropriate UID/GID permissions on the host
 - Test access with `ls -la` after mounting to verify permissions
 
+```
